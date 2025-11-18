@@ -32,12 +32,24 @@ export async function getClientes() {
   return request('/clientes');
 }
 
+export async function deleteCliente(id) {
+  return request(`/clientes/${id}`, { method: 'DELETE' });
+}
+
 export async function getProdutos() {
   return request('/produtos');
 }
 
+export async function deleteProduto(id) {
+  return request(`/produtos/${id}`, { method: 'DELETE' });
+}
+
 export async function getPedidos() {
   return request('/pedidos');
+}
+
+export async function deletePedido(id) {
+  return request(`/pedidos/${id}`, { method: 'DELETE' });
 }
 
 export async function createCliente(payload) {
@@ -45,4 +57,78 @@ export async function createCliente(payload) {
     method: 'POST',
     body: JSON.stringify(payload),
   });
+}
+
+export async function getCategorias() {
+  return request('/categorias');
+}
+
+export async function createCategoria(payload) {
+  return request('/categorias', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteCategoria(id) {
+  return request(`/categorias/${id}`, { method: 'DELETE' });
+}
+
+export async function getEnderecos() {
+  return request('/enderecos');
+}
+
+export async function createEndereco(payload) {
+  return request('/enderecos', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteEndereco(id) {
+  return request(`/enderecos/${id}`, { method: 'DELETE' });
+}
+
+export async function createProduto(payload) {
+  return request('/produtos', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getPagamentos() {
+  return request('/pagamentos');
+}
+
+export async function createPagamento(payload) {
+  return request('/pagamentos', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deletePagamento(id) {
+  return request(`/pagamentos/${id}`, { method: 'DELETE' });
+}
+
+export async function createPedido(payload) {
+  return request('/pedidos', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getItensPedido() {
+  return request('/itens-pedido');
+}
+
+export async function createItemPedido(payload) {
+  return request('/itens-pedido', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteItemPedido(id) {
+  return request(`/itens-pedido/${id}`, { method: 'DELETE' });
 }

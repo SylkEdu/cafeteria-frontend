@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const initialState = {
   nome_completo: '',
@@ -10,6 +10,25 @@ function ClientForm({ onSubmit }) {
   const [formData, setFormData] = useState(initialState);
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
+  const [timerId, setTimerId] = useState(null);
+
+  useEffect(() => {
+    if (message) {
+      const timeout = setTimeout(() => {
+        setMessage('');
+        setStatus('idle');
+      }, 3500);
+      setTimerId(timeout);
+      return () => clearTimeout(timeout);
+    }
+    return undefined;
+  }, [message]);
+
+  useEffect(() => {
+    return () => {
+      if (timerId) clearTimeout(timerId);
+    };
+  }, [timerId]);
 
   function handleChange(event) {
     const { name, value } = event.target;
