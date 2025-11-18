@@ -7,43 +7,36 @@ function Hero({ health }) {
   return (
     <section className="hero">
       <div className="hero__content">
-        <p className="hero__eyebrow">Experiência omnichannel</p>
-        <h1>
-          Toda a jornada da sua cafeteria conectada a um backend confiável e pronto para escalar.
-        </h1>
+        <p className="hero__eyebrow">Delivery e balcão</p>
+        <h1>Peça cafés autorais, sobremesas frescas e acompanhe cada passo do preparo.</h1>
         <p className="hero__description">
-          Controle clientes, pedidos, pagamentos e estoque no mesmo lugar. Deploy automático na
-          Vercel e banco Neon com SSL gerenciado.
+          Mostramos o que está saindo do forno, cuidamos dos pedidos em andamento e garantimos estoque
+          atualizado para nenhum cliente ficar sem o item preferido.
         </p>
         <div className="hero__actions">
-          <a className="btn btn--primary" href="#painel">
-            Explorar painel
+          <a className="btn btn--primary" href="#menu">
+            Ver cardápio
           </a>
-          <a
-            className="btn btn--ghost"
-            href="https://vercel.com/new"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Deploy na Vercel
+          <a className="btn btn--ghost" href="#clientes">
+            Clube de fidelidade
           </a>
         </div>
       </div>
       <div className="hero__card">
-        <p>Status do backend</p>
+        <p>Operação da cozinha</p>
         <div className="hero__status">
           <span className={`status-dot ${isOnline ? 'is-online' : 'is-offline'}`} />
-          <span>{isOnline ? 'Online e seguro' : 'Offline'}</span>
+          <span>{isOnline ? 'Pedidos sendo preparados' : 'Em manutenção'}</span>
         </div>
-        <small>Última verificação: {lastCheck}</small>
+        <small>Última fornada confirmada em: {lastCheck}</small>
         <div className="hero__metrics">
           <div>
-            <p>Stack</p>
-            <strong>Express + PostgreSQL</strong>
+            <p>Tempo médio de preparo</p>
+            <strong>12 min</strong>
           </div>
           <div>
-            <p>Integrações</p>
-            <strong>Pagamentos, pedidos, estoque</strong>
+            <p>Retiradas agendadas</p>
+            <strong>08 hoje</strong>
           </div>
         </div>
       </div>

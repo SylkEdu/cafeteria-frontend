@@ -14,7 +14,7 @@ function TopNav() {
         </span>
         <div>
           <p className="top-nav__title">Cafeteria Aurora</p>
-          <p className="top-nav__subtitle">Operação moderna com API Node + Postgres</p>
+          <p className="top-nav__subtitle">Sabores artesanais, delivery rápido e clube de benefícios</p>
         </div>
       </div>
       <nav className="top-nav__links" aria-label="Seções do produto">

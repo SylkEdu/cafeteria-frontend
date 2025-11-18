@@ -12,7 +12,7 @@ function MenuShowcase({ produtos }) {
     <section className="menu-showcase" id="menu">
       <p className="menu-showcase__eyebrow">Menu curado</p>
       <h2>Curadoria da semana</h2>
-      <p>Itens recomendados automaticamente a partir das categorias e estoque do backend.</p>
+      <p>Itens recomendados pela equipe da Aurora com base nas vendas e feedback dos clientes.</p>
 
       <div className="menu-showcase__grid">
         {destaques.map((produto) => (
@@ -22,12 +22,12 @@ function MenuShowcase({ produtos }) {
             <p>{produto.descricao || 'Delicioso e feito na hora para encantar seus clientes.'}</p>
             <div className="menu-card__footer">
               <strong>{currency.format(produto.preco || 0)}</strong>
-              <span>{produto.estoque ?? '∞'} em estoque</span>
+              <span>{produto.estoque ?? '∞'} unidades disponíveis</span>
             </div>
           </article>
         ))}
         {destaques.length === 0 && (
-          <div className="menu-card menu-card--empty">Cadastre produtos para gerar destaques.</div>
+          <div className="menu-card menu-card--empty">Cadastre produtos para gerar destaques do dia.</div>
         )}
       </div>
     </section>

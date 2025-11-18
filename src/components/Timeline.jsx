@@ -11,18 +11,18 @@ function Timeline({ pedidos }) {
   return (
     <section className="timeline">
       <div className="timeline__header">
-        <p className="timeline__eyebrow">Kitchen display</p>
+        <p className="timeline__eyebrow">Ao vivo</p>
         <h3>Fluxo dos pedidos</h3>
       </div>
       {destaques.length === 0 ? (
-        <p className="timeline__empty">Sem pedidos listados pelo backend.</p>
+        <p className="timeline__empty">Nenhum pedido em preparo no momento.</p>
       ) : (
         <ul>
           {destaques.map((pedido) => (
             <li key={pedido.id_pedido}>
               <div>
                 <strong>#{pedido.id_pedido}</strong>
-                <p>{pedido.cliente_nome || 'Cliente cadastrado via API'}</p>
+                <p>{pedido.cliente_nome || 'Cliente cadastrado pelo site'}</p>
               </div>
               <div className="timeline__meta">
                 <span className={`timeline__tag ${statusClasses[pedido.status] || ''}`}>

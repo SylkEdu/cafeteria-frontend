@@ -33,12 +33,9 @@ function ClientForm({ onSubmit }) {
 
   return (
     <section className="client-form">
-      <p className="client-form__eyebrow">CRM integrado</p>
+      <p className="client-form__eyebrow">Clube Aurora</p>
       <h2>Cadastre um novo cliente</h2>
-      <p>
-        O formulário envia diretamente para o endpoint <code>POST /clientes</code> exposto pelo
-        backend MVC.
-      </p>
+      <p>Registre apaixonados por café para liberar recompensas, brindes e convites exclusivos.</p>
       <form onSubmit={handleSubmit}>
         <label>
           Nome completo

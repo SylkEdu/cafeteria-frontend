@@ -39,7 +39,7 @@ function App() {
         setProdutos(produtosResponse);
         setPedidos(pedidosResponse);
       } catch (err) {
-        setError('Não foi possível conectar ao backend. Confira a URL configurada.');
+        setError('Não foi possível atualizar os dados da cafeteria. Verifique o endereço configurado.');
         console.error(err);
       } finally {
         setLoading(false);
@@ -64,25 +64,25 @@ function App() {
         id: 'clientes',
         label: 'Clientes ativos',
         value: clientes.length,
-        helper: 'Base conectada ao Neon via backend Node.js',
+        helper: 'Pessoas inscritas no clube Aurora neste mês',
       },
       {
         id: 'produtos',
         label: 'Produtos no menu',
         value: produtos.length,
-        helper: 'Categorias e estoque sempre sincronizados',
+        helper: 'Opções disponíveis para venda agora mesmo',
       },
       {
         id: 'pedidos',
         label: 'Pedidos em andamento',
         value: pedidosEmAndamento.length,
-        helper: 'Atualizados em tempo real pelo painel web',
+        helper: 'Acompanhando preparo e entrega simultaneamente',
       },
       {
         id: 'ticket',
         label: 'Ticket médio',
         value: ticketMedio,
-        helper: 'Cálculo feito com os pedidos retornados pela API',
+        helper: 'Baseado nos pedidos confirmados hoje',
       },
     ];
   }, [clientes.length, produtos.length, pedidos]);
@@ -139,13 +139,7 @@ function App() {
         {error && (
           <div className="alert alert--error">
             <p>{error}</p>
-            <a
-              href="https://vercel.com/docs/projects/environment-variables"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Saiba como configurar a URL da API na Vercel
-            </a>
+            <p>Recarregue a página ou confirme a URL da API utilizada pelo site.</p>
           </div>
         )}
         <section id="painel">
@@ -154,7 +148,7 @@ function App() {
         <EntitySection
           id="clientes"
           title="Clientes recorrentes"
-          description="Faça a gestão de fidelidade, acompanhe contatos e ative campanhas segmentadas."
+          description="Conheça quem compra sempre, personalize convites e envie recompensas."
           columns={['Nome', 'E-mail', 'Telefone', 'Cadastro']}
           rows={clienteRows}
         />
@@ -162,7 +156,7 @@ function App() {
           <EntitySection
             id="pedidos"
             title="Pedidos em destaque"
-            description="Status em tempo real integrados ao aplicativo da cozinha."
+            description="Do preparo à entrega, tudo atualizado para a equipe e para o cliente."
             columns={['Pedido', 'Status', 'Valor', 'Cliente']}
             rows={pedidoRows}
             dense
@@ -176,7 +170,7 @@ function App() {
         <EntitySection
           id="menu"
           title="Menu inteligente"
-          description="Categorias conectadas, estoque controlado e imagens prontas para divulgação."
+          description="Estoque atualizado, categorias organizadas e fotos prontas para postagem."
           columns={['Produto', 'Categoria', 'Preço', 'Estoque']}
           rows={produtoRows}
         />

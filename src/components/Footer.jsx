@@ -3,18 +3,12 @@ function Footer() {
     <footer className="footer">
       <div>
         <p className="footer__brand">Cafeteria Aurora</p>
-        <p>Frontend pronto para deploy na Vercel e integrado ao backend Express/Neon.</p>
+        <p>Cafés especiais, brunch completo e experiências corporativas entregues todos os dias.</p>
       </div>
       <div className="footer__links">
-        <a href="https://expressjs.com/" target="_blank" rel="noreferrer">
-          Express
-        </a>
-        <a href="https://vercel.com" target="_blank" rel="noreferrer">
-          Vercel
-        </a>
-        <a href="https://www.postgresql.org/" target="_blank" rel="noreferrer">
-          PostgreSQL
-        </a>
+        <a href="#menu">Cardápio digital</a>
+        <a href="#pedidos">Acompanhamento</a>
+        <a href="#clientes">Clube fidelidade</a>
       </div>
     </footer>
   );
